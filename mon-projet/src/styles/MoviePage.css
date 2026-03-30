@@ -1,0 +1,110 @@
+/* 
+   MOVIE PAGE — Page de Catalogue de Films
+*/
+
+.board {
+    padding-top: 100px;
+    max-width: 1300px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.bar-search {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-2xl);
+    padding: 0 var(--spacing-md);
+}
+
+.titre-p {
+    position: relative;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.titre-p::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--color-accent);
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+/* Grille de films - On s'assure qu'elle respire */
+.movies-grid {
+    margin-top: var(--spacing-xl);
+}
+
+/* Media Queries pour la réactivité */
+@media (max-width: 768px) {
+    .titre-p {
+        font-size: 1.6rem;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .board {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+}
+
+/* ============================================
+PAGINATION
+============================================ */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+    padding-bottom: var(--spacing-2xl);
+    width: 100%;
+}
+
+.pagination-btn {
+    background: var(--color-bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-primary);
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--color-accent-glow);
+    border-color: transparent;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.pagination-info {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
